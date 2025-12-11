@@ -14,7 +14,7 @@
                         class="flex items-center md:w-[80%] w-full rounded-xl bg-[#111a3e] shadow-lg border border-[#1f1641] p-4"
                     >
                         <div class="w-1/4">
-                            <img src="../assets/WhatsApp Image 2025-09-23 à 04.17.48_de995bbe.jpg" alt="graduation-cap">
+                            <img :src="graduationIcon" alt="graduation-cap" class="w-full h-auto">
                         </div>
                         
                         <div class="w-3/4 pl-4">
@@ -56,7 +56,7 @@
                     </div>
                     <div class="text-center rounded-xl bg-[#111a3e] shadow-lg border border-[#1f1641] p-3">
                         <h3 class="text-white font-bold text-xl sm:text-2xl lg:text-3xl">5</h3>
-                        <p class="text-sm sm:text-base text-gray-300"> Année" Experience </p>
+                        <p class="text-sm sm:text-base text-gray-300">Années d'Expérience</p>
                     </div>
                 </div> 
             </div>
@@ -66,6 +66,7 @@
     
 <script setup>
 import { ref } from 'vue';
+import graduationIcon from '../assets/WhatsApp Image 2025-09-23 à 04.17.48_de995bbe.jpg';
 
 const education = ref([
     {

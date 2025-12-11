@@ -50,17 +50,33 @@
         
         <div class="relative">
           <div style="background: #111a3e; width: 100%; height: 100%; border-radius: 20px; overflow: hidden; border: 1px solid #111a3e; backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px);">
-            <form class="flex flex-col p-6" data-aos="zoom-in-up">
+            <form 
+              class="flex flex-col p-6" 
+              data-aos="zoom-in-up"
+              @submit="handleSubmit"
+              :action="formspreeEndpoint"
+              method="POST"
+            >
+              <div v-if="submitStatus === 'success'" class="mb-4 p-4 bg-green-500/20 border border-green-500 rounded-lg">
+                <p class="text-green-400 text-sm font-medium">✓ Message envoyé avec succès ! Je vous répondrai bientôt.</p>
+              </div>
+              
+              <div v-if="submitStatus === 'error'" class="mb-4 p-4 bg-red-500/20 border border-red-500 rounded-lg">
+                <p class="text-red-400 text-sm font-medium">✗ Erreur lors de l'envoi. Veuillez réessayer ou me contacter directement par email.</p>
+              </div>
+              
               <div class="mb-6">
                 <label for="email" class="text-white block mb-2 text-sm font-medium">Email</label>
                 <input 
                   type="email" 
                   id="email" 
+                  v-model="formData.email"
                   class="bg-[#111827] placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5 border border-gray-600 focus:border-[#AD87BE] focus:outline-none"
-                  placeholder="victorieuxprince@gmial.com" 
+                  placeholder="votre.email@exemple.com" 
                   name="email"
                   required
                 >
+                <input type="hidden" name="_replyto" :value="formData.email">
               </div>
               
               <div class="mb-6">
@@ -68,8 +84,9 @@
                 <input 
                   type="text" 
                   id="subject" 
+                  v-model="formData.subject"
                   class="bg-[#111827] placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5 border border-gray-600 focus:border-[#f3e84f] focus:outline-none"
-                  placeholder="Objet" 
+                  placeholder="Objet de votre message" 
                   name="subject"
                   required
                 >
@@ -80,8 +97,9 @@
                 <textarea 
                   id="message" 
                   rows="4"
+                  v-model="formData.message"
                   class="bg-[#111827] placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5 border border-gray-600 focus:border-[#AD87BE] focus:outline-none resize-none"
-                  placeholder=" Laissez un message a Prince...." 
+                  placeholder="Laissez un message à Prince...." 
                   name="message"
                   required
                 ></textarea>
@@ -89,9 +107,18 @@
               
               <button 
                 type="submit"
-                class="z-10 w-full px-6 md:px-7 py-3 rounded-full flex justify-center text-white bg-gradient-to-r from-[#eda407] to-[#f37208] hover:from-[#f7cf07] hover:to-[#AD87BE] transition-all duration-300 font-semibold"
+                :disabled="isSubmitting || submitStatus === 'success'"
+                class="z-10 w-full px-6 md:px-7 py-3 rounded-full flex justify-center items-center text-white bg-gradient-to-r from-[#eda407] to-[#f37208] hover:from-[#f7cf07] hover:to-[#AD87BE] transition-all duration-300 font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Envoyez
+                <span v-if="isSubmitting" class="flex items-center">
+                  <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                  Envoi en cours...
+                </span>
+                <span v-else-if="submitStatus === 'success'">Message envoyé ✓</span>
+                <span v-else>Envoyer</span>
               </button>
             </form>
           </div>
@@ -103,14 +130,80 @@
   </template>
   
   <script setup>
-  // Script pour gérer le formulaire de contact
-  const handleSubmit = (event) => {
+  import { ref } from 'vue';
+  
+  // ⚠️ IMPORTANT: Remplacez cette URL par votre endpoint Formspree
+  // Pour obtenir votre endpoint:
+  // 1. Allez sur https://formspree.io
+  // 2. Créez un compte gratuit
+  // 3. Créez un nouveau formulaire
+  // 4. Configurez l'email de destination: victorieuxprince@gmail.com
+  // 5. Copiez l'endpoint fourni (format: https://formspree.io/f/YOUR_FORM_ID)
+  // 6. Remplacez la valeur ci-dessous
+  const formspreeEndpoint = ref('https://formspree.io/f/YOUR_FORM_ID');
+  
+  const formData = ref({
+    email: '',
+    subject: '',
+    message: ''
+  });
+  
+  const isSubmitting = ref(false);
+  const submitStatus = ref(null); // 'success', 'error', ou null
+  
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    // Logique pour envoyer le formulaire
-    console.log('Formulaire soumis');
+    
+    // Vérifier si l'endpoint Formspree est configuré
+    if (formspreeEndpoint.value.includes('YOUR_FORM_ID')) {
+      submitStatus.value = 'error';
+      alert('⚠️ Veuillez configurer votre endpoint Formspree dans le fichier ContactSection.vue');
+      return;
+    }
+    
+    isSubmitting.value = true;
+    submitStatus.value = null;
+    
+    try {
+      const form = event.target;
+      const formDataToSend = new FormData(form);
+      
+      const response = await fetch(formspreeEndpoint.value, {
+        method: 'POST',
+        body: formDataToSend,
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+      
+      if (response.ok) {
+        submitStatus.value = 'success';
+        // Réinitialiser le formulaire
+        formData.value = {
+          email: '',
+          subject: '',
+          message: ''
+        };
+        // Réinitialiser le statut après 5 secondes
+        setTimeout(() => {
+          submitStatus.value = null;
+        }, 5000);
+      } else {
+        const data = await response.json();
+        if (data.errors) {
+          console.error('Erreurs Formspree:', data.errors);
+        }
+        submitStatus.value = 'error';
+      }
+    } catch (error) {
+      console.error('Erreur lors de l\'envoi:', error);
+      submitStatus.value = 'error';
+    } finally {
+      isSubmitting.value = false;
+    }
   };
-
-  const contact=([
-  { name: 'Contact', href: '#contact' },
-  ])
+  
+  const contact = ref([
+    { name: 'Contact', href: '#contact' },
+  ]);
   </script>

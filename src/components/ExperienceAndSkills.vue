@@ -10,8 +10,12 @@
                         <h4 class="font-semibold uppercase text-white">{{ skill.name }}</h4>
                         <h3 class="text-2xl font-bold text-white">{{ skill.current }}%</h3>
                     </div>
-                    <div class="mt-2 h-1 w-full bg-[#131d30] rounded-full">
-                        <div class="h-1 rounded-full bg-primary transition-all duration-[1200ms] ease-out" :style="{ width: skill.current + '%' }"></div>
+                    <div class="mt-2 h-3 w-full bg-[#131d30] rounded-full overflow-hidden relative">
+                        <div class="liquid-fill h-full rounded-full relative overflow-hidden" :style="{ width: skill.current + '%' }">
+                            <div class="absolute inset-0 bg-gradient-to-r from-primary via-blue-400 to-cyan-400 rounded-full"></div>
+                            <div class="liquid-wave absolute top-0 left-0 w-full h-full opacity-30"></div>
+                            <div class="liquid-shine absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-white/20 to-transparent rounded-full"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -80,3 +84,87 @@ const experiences = ref([
     { id: 2, role: 'Frontend Developer', company: 'Spotify', date: 'Mar 2023 - Sept 2024' },
 ])
 </script>
+
+<style scoped>
+.liquid-fill {
+    transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: liquidFlow 2s ease-in-out infinite;
+}
+
+.liquid-wave {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: wave 3s ease-in-out infinite;
+}
+
+.liquid-shine {
+    animation: shine 2s ease-in-out infinite;
+}
+
+@keyframes liquidFlow {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-2px);
+    }
+}
+
+@keyframes wave {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes shine {
+    0% {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+/* Effet de bulles */
+.liquid-fill::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 20%;
+    width: 4px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    animation: bubble 2s ease-in-out infinite;
+}
+
+.liquid-fill::after {
+    content: '';
+    position: absolute;
+    top: 30%;
+    right: 30%;
+    width: 2px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    animation: bubble 2.5s ease-in-out infinite 0.5s;
+}
+
+@keyframes bubble {
+    0%, 100% {
+        transform: translateY(0) scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: translateY(-10px) scale(1);
+        opacity: 1;
+    }
+}
+</style>
