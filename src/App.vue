@@ -1,5 +1,6 @@
 <template>
-    <div class="bg-[#10151f] min-h-screen flex justify-center items-center p-15">
+    <!-- overflow-x-hidden global pour empêcher le scroll horizontal -->
+    <div class="bg-[#10151f] min-h-screen flex justify-center items-center px-2 py-4 sm:px-4 sm:py-6 md:px-8 md:py-10 lg:p-15 overflow-x-hidden w-full max-w-full">
     <suspense>
        <template #default>
           <div>

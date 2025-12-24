@@ -1,19 +1,20 @@
 <template>
-    <section class="text-white mt-20" id="services">
-        <div class="px-4 xl:pl-16">
-            <h2 class="text-4xl font-bold text-white mb-4">Mes Services</h2>
+    <section class="text-white mt-10 sm:mt-16 md:mt-20" id="services">
+        <div class="px-3 xs:px-4 sm:px-6 xl:pl-16">
+            <h2 class="text-2xl xs:text-3xl sm:text-4xl font-bold text-white mb-3 sm:mb-4">Mes Services</h2>
         </div>
-        <div class="py-8 px-4 sm:py-16 grid grid-cols-1 gap-6 pt-10 sm:grid-cols-2 md:gap-10 md:pt-12 lg:grid-cols-3">
-            <div v-for="service in services" :key="service.id" data-aos="fade-up" class="px-8 py-12 rounded-xl bg-[#111a3e] shadow-lg border border-[#1f1461]">
-                <div class="mx-auto h-24 w-24 text-center xl:w-28">
-                    <img :src="service.icon" alt="service icon">
+        <div class="py-4 sm:py-8 px-3 xs:px-4 sm:px-6 md:py-16 grid grid-cols-1 gap-4 xs:gap-5 sm:gap-6 pt-6 sm:pt-8 md:pt-12 sm:grid-cols-2 md:gap-8 lg:gap-10 lg:grid-cols-3">
+            <div v-for="service in services" :key="service.id" data-aos="fade-up" class="px-4 xs:px-5 sm:px-6 md:px-8 py-6 xs:py-8 sm:py-10 md:py-12 rounded-xl bg-[#111a3e] shadow-lg border border-[#1f1461] overflow-hidden w-full max-w-full">
+                <!-- Conteneur icône avec protection totale -->
+                <div class="mx-auto h-16 w-16 xs:h-20 xs:w-20 sm:h-24 sm:w-24 text-center xl:w-28 xl:h-28 overflow-hidden max-w-full">
+                    <img :src="service.icon" alt="service icon" class="w-full h-full max-w-full max-h-full object-contain">
                 </div>
-                <div class="text-center">
-                    <h3 class="pt-8 lg:font-semibold uppercase text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary lg:text-xl">
+                <div class="text-center w-full max-w-full overflow-hidden">
+                    <h3 class="pt-4 xs:pt-6 sm:pt-8 font-semibold uppercase text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary text-sm xs:text-base sm:text-lg lg:text-xl break-words w-full">
                         {{ service.name }}
                     </h3>
-                    <p class="text-grey pt-4 text-sm group-hover:text-white md:text-base">
-                        <img :src="service.inlineIcon" alt="icon" class="inline-block w-5 h-5 mr-2 align-text-top">{{ service.description }}
+                    <p class="text-grey pt-2 xs:pt-3 sm:pt-4 text-xs xs:text-sm md:text-base group-hover:text-white leading-relaxed break-words w-full">
+                        <img :src="service.inlineIcon" alt="icon" class="inline-block w-4 h-4 xs:w-5 xs:h-5 mr-1 xs:mr-2 align-text-top max-w-full">{{ service.description }}
                     </p>
                 </div>
             </div>

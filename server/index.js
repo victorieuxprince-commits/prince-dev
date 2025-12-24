@@ -11,7 +11,7 @@ app.use(cors())
 app.use(express.json())
 
 // Health check
-app.get('/api/health', (_req, res) => {
+app.get('/api/health', (_req, res) => {`
   res.json({ status: 'ok' })
 })
 
@@ -66,6 +66,7 @@ const port = process.env.PORT || 3001
 app.listen(port, () => {
   console.log(`Email server listening on http://localhost:${port}`)
 })
+
 
 
 

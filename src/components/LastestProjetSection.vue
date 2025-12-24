@@ -1,10 +1,10 @@
 <template>
-    <section class="text-white mt-20" id="projets">
-      <div class="px-4 xl:pl-16">
-        <div class="mb-4 md:flex md:justify-between xl:pr-16">
-          <h2 class="text-4xl font-bold text-white">My Latest Projects</h2>
+    <section class="text-white mt-20 overflow-hidden w-full" id="projets">
+      <div class="px-4 xl:pl-16 w-full max-w-full overflow-hidden">
+        <div class="mb-4 md:flex md:justify-between xl:pr-16 flex-wrap gap-4">
+          <h2 class="text-2xl xs:text-3xl sm:text-4xl font-bold text-white break-words">My Latest Projects</h2>
           
-          <div class="flex space-x-4 mb-4 mt-5 md:mt-10">
+          <div class="flex space-x-4 mb-4 mt-5 md:mt-10 flex-wrap">
             <button 
               class="hover:text-primary" 
               v-for="category in ['all', 'web development', 'Mobile App']"
@@ -16,12 +16,13 @@
           </div>
         </div>
   
-        <ul class="px-4 sm:py-16 xl:pr-16 grid grid-cols-1 gap-6 pt-10 sm:grid-cols-2 md:gap-10 md:pt-12 lg:grid-cols-3"
+        <ul class="px-4 sm:py-16 xl:pr-16 grid grid-cols-1 gap-6 pt-10 sm:grid-cols-2 md:gap-10 md:pt-12 lg:grid-cols-3 w-full max-w-full overflow-hidden"
             data-aos="fade-right">
           
-          <li v-for="project in filteredProjects" :key="project.id">
-            <div class="h-52 md:h-[24rem] rounded-t-xl relative group"
-                 :style="{ backgroundImage: 'url(' + project.image + ')', backgroundSize: 'cover' }">
+          <li v-for="project in filteredProjects" :key="project.id" class="w-full max-w-full overflow-hidden">
+            <!-- Conteneur image avec PROTECTION TOTALE contre débordement -->
+            <div class="h-52 sm:h-64 md:h-80 lg:h-96 w-full max-w-full rounded-t-xl relative group overflow-hidden"
+                 :style="{ backgroundImage: 'url(' + project.image + ')', backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }">
               
               <div class="overlay items-center justify-center absolute top-0 left-0 w-full h-full bg-[#181818] bg-opacity-0
                           hidden group-hover:flex group-hover:bg-opacity-80 transition-all duration-500">
@@ -55,16 +56,16 @@
               </div>
             </div>
             
-            <div class="text-white rounded-b-xl mt-3 bg-[#111a3e] shadow-lg border border-[#1f1641] py-6 px-4">
-              <div class="text-lg font-semibold uppercase lg:text-xl">{{ project.title }}</div>
-              <p class="text-[#AD87BE]">{{ project.description }}</p>
+            <div class="text-white rounded-b-xl mt-3 bg-[#111a3e] shadow-lg border border-[#1f1641] py-6 px-4 w-full max-w-full overflow-hidden">
+              <div class="text-lg font-semibold uppercase lg:text-xl break-words w-full">{{ project.title }}</div>
+              <p class="text-[#AD87BE] break-words w-full">{{ project.description }}</p>
               
-              <div class="flex flex-wrap p-2.5">
+              <div class="flex flex-wrap p-2.5 gap-2">
                 <div v-for="technology in project.technologies" 
                      :key="technology" 
-                     class="text-center ml-1 mt-1 rounded-3xl bg-[#111827] px-3 py-1"
+                     class="text-center rounded-3xl bg-[#111827] px-3 py-1 flex-shrink-0"
                      style="box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); border: 1px solid #111827; backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px);">
-                  <p class="px-1 py-2 text-sm">{{ technology }}</p>
+                  <p class="px-1 py-2 text-sm break-words whitespace-nowrap">{{ technology }}</p>
                 </div>
               </div>
             </div>

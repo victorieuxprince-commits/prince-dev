@@ -1,16 +1,16 @@
 <template>
-    <section class="text-white mt-18" id="skills">
-        <div class="md:grid md:grid-cols-2 gap-8 items-start py-8 px-4 xl:gap-16 xl:px-16">
-            <div class="mt-4 text-left flex flex-col gap-6 w-full">
-                <h2 class="text-4xl font-bold text-white text-left mb-4">
+    <section class="text-white mt-10 sm:mt-14 md:mt-18" id="skills">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-start py-4 sm:py-6 md:py-8 px-3 xs:px-4 sm:px-6 xl:gap-16 xl:px-16">
+            <div class="mt-2 sm:mt-4 text-left flex flex-col gap-3 xs:gap-4 sm:gap-5 md:gap-6 w-full">
+                <h2 class="text-2xl xs:text-3xl sm:text-4xl font-bold text-white text-left mb-2 sm:mb-4">
                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Skills</span>
                 </h2>
-                <div class="mt-8" v-for="skill in skills" :key="skill.id">
+                <div class="mt-3 xs:mt-4 sm:mt-6 md:mt-8" v-for="skill in skills" :key="skill.id">
                     <div class="flex items-end justify-between" data-aos="fade-right">
-                        <h4 class="font-semibold uppercase text-white">{{ skill.name }}</h4>
-                        <h3 class="text-2xl font-bold text-white">{{ skill.current }}%</h3>
+                        <h4 class="font-semibold uppercase text-white text-xs xs:text-sm sm:text-base">{{ skill.name }}</h4>
+                        <h3 class="text-lg xs:text-xl sm:text-2xl font-bold text-white">{{ skill.current }}%</h3>
                     </div>
-                    <div class="mt-2 h-3 w-full bg-[#131d30] rounded-full overflow-hidden relative">
+                    <div class="mt-1.5 sm:mt-2 h-2 xs:h-2.5 sm:h-3 w-full bg-[#131d30] rounded-full overflow-hidden relative">
                         <div class="liquid-fill h-full rounded-full relative overflow-hidden" :style="{ width: skill.current + '%' }">
                             <div class="absolute inset-0 bg-gradient-to-r from-primary via-blue-400 to-cyan-400 rounded-full"></div>
                             <div class="liquid-wave absolute top-0 left-0 w-full h-full opacity-30"></div>
@@ -19,17 +19,18 @@
                     </div>
                 </div>
             </div>
-            <div data-aos="flip-left">
-                <h2 class="text-4xl font-bold text-white text-left mb-8 md:text-center md:mt-0">Mes Compétences</h2>
-                <div class="space-y-8 py-8" data-aos="fade-left">
-                    <div v-for="element in experiences" :key="element.id" class="flex items-center rounded-xl p-4 bg-[#111a3e] shadow-lg border border-[#1f1641]">
-                        <div class="w-1/4">
-                            <img src="https://img.icons8.com/ios-filled/100/ffffff/lawyer.png" alt="lawyer">
+            <div data-aos="flip-left" class="mt-8 md:mt-0">
+                <h2 class="text-2xl xs:text-3xl sm:text-4xl font-bold text-white text-left mb-4 sm:mb-6 md:mb-8 md:text-center md:mt-0">Mes Compétences</h2>
+                <div class="space-y-4 sm:space-y-6 md:space-y-8 py-4 sm:py-6 md:py-8" data-aos="fade-left">
+                    <div v-for="element in experiences" :key="element.id" class="flex items-center rounded-xl p-3 xs:p-4 bg-[#111a3e] shadow-lg border border-[#1f1641] overflow-hidden w-full max-w-full">
+                        <!-- Image avec protection totale -->
+                        <div class="w-14 xs:w-16 sm:w-1/4 flex-shrink-0 overflow-hidden max-w-full">
+                            <img src="https://img.icons8.com/ios-filled/100/ffffff/lawyer.png" alt="lawyer" class="w-full h-full max-w-full max-h-full object-contain">
                         </div>
-                        <div class="w-3/4 pl-4">
-                            <h3 class="text-2xl font-semibold uppercase text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">{{ element.role }}</h3>
-                            <p class="text-white">{{ element.company }}</p>
-                            <p class="text-white">{{ element.date }}</p>
+                        <div class="flex-1 pl-3 xs:pl-4">
+                            <h3 class="text-base xs:text-lg sm:text-xl md:text-2xl font-semibold uppercase text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">{{ element.role }}</h3>
+                            <p class="text-white text-sm xs:text-base">{{ element.company }}</p>
+                            <p class="text-white text-sm xs:text-base">{{ element.date }}</p>
                         </div>
                     </div>
                 </div>

@@ -12,8 +12,20 @@ const settings = ref({
 })
 // breakpoints
 const breakpoints=ref({
-  700:{
-    itemsToShow:2.5,
+  375:{
+    itemsToShow:1.1,
+    snapAlign:'center',
+  },
+  480:{
+    itemsToShow:1.3,
+    snapAlign:'center',
+  },
+  640:{
+    itemsToShow:1.8,
+    snapAlign:'center',
+  },
+  768:{
+    itemsToShow:2.2,
     snapAlign:'center',
   },
   1024:{
@@ -56,30 +68,31 @@ const testimonials=ref([
 </script>
 
 <template> 
-<section class="text-white mt-20" id="testimonials" data-aos="zoom-in">
-  <h2 class=" text-4xl font-bold text-white text-left mb-4 px-4 xl:pl-16">Expériences partagées</h2> 
-<div class="px-4 xl:pl-16">
+<section class="text-white mt-10 sm:mt-16 md:mt-20" id="testimonials" data-aos="zoom-in">
+  <h2 class="text-2xl xs:text-3xl sm:text-4xl font-bold text-white text-left mb-3 sm:mb-4 px-3 xs:px-4 sm:px-6 xl:pl-16">Expériences partagées</h2> 
+<div class="px-3 xs:px-4 sm:px-6 xl:pl-16">
 <Carousel v-bind="settings" :breakpoints="breakpoints">
-<Slide v-for=" element in testimonials" :key="element.id">
-  <div class="carousel_item p-4">
-    <div class="w-full mx-auto bg-[#111a3e] shadow-lg border  border-[#1f1641] p-5 text-white font-light mb-6">
-      <div class="w-full flex mb-4 items-center ">
-        <div class="overflow-hidden rounded-full  w-10 h-10 bg-gray-50 boder border-gray-200 ">
-          <img :src="element.image " alt="testimonial image " loading="lazy">
+<Slide v-for="element in testimonials" :key="element.id">
+  <div class="carousel_item p-2 xs:p-3 sm:p-4">
+    <div class="w-full mx-auto bg-[#111a3e] shadow-lg border border-[#1f1641] p-3 xs:p-4 sm:p-5 text-white font-light mb-4 sm:mb-6 rounded-lg">
+      <div class="w-full max-w-full flex mb-2 xs:mb-3 sm:mb-4 items-center overflow-hidden">
+        <!-- Avatar avec protection totale -->
+        <div class="overflow-hidden rounded-full w-8 h-8 xs:w-9 xs:h-9 sm:w-10 sm:h-10 bg-gray-50 border border-gray-200 flex-shrink-0 max-w-full aspect-square">
+          <img :src="element.image" alt="testimonial image" loading="lazy" class="w-full h-full max-w-full max-h-full object-cover aspect-square">
         </div>
-        <h6 class="m-4 font-bold text-sm uppercase text-white ">{{ element.fullName }}</h6>
+        <h6 class="ml-2 xs:ml-3 sm:m-4 font-bold text-xs xs:text-sm uppercase text-white break-words flex-1 min-w-0">{{ element.fullName }}</h6>
       </div>
-      <div class="w-full ">
-        <p class="tex-sm leading-tight ">
-          <span class="text-lg  leading-none italic font-bold text-white mr-1 "></span>
+      <div class="w-full max-w-full overflow-hidden">
+        <p class="text-xs xs:text-sm leading-relaxed break-words w-full">
+          <span class="text-base xs:text-lg leading-none italic font-bold text-white mr-1"></span>
           {{ element.comment }}
-          <span class="text-lg  leading-none italic font-bold text-white mr-1 "></span> 
+          <span class="text-base xs:text-lg leading-none italic font-bold text-white mr-1"></span> 
         </p>
       </div>
     </div>
   </div>
 </Slide>
-<template #addons >
+<template #addons>
   <Navigation/> 
 </template>
 </Carousel>
